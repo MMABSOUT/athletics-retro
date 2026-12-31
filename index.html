@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ATHLETICS '84 — Retro Track &amp; Field Arcade</title>
+    <meta
+      name="description"
+      content="Play ATHLETICS '84, a retro 1984 pixel-art Track &amp; Field arcade game featuring the 100M Dash, Long Jump, 110M Hurdles, and Javelin Throw."
+    />
+    <meta name="theme-color" content="#121619" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='2' fill='%23121619'/%3E%3Crect x='5' y='1' width='2' height='5' fill='%23c84b31'/%3E%3Crect x='9' y='1' width='2' height='5' fill='%23c84b31'/%3E%3Crect x='7' y='1' width='2' height='5' fill='%23f7f3e3'/%3E%3Crect x='4' y='5' width='8' height='8' fill='%23ffd166'/%3E%3Crect x='3' y='6' width='10' height='6' fill='%23ffd166'/%3E%3Crect x='5' y='6' width='6' height='6' fill='%23d99b1e'/%3E%3Crect x='6' y='7' width='4' height='4' fill='%23ffd166'/%3E%3Crect x='7' y='8' width='2' height='2' fill='%23f7f3e3'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="cabinet-shell">
+      <div class="cabinet-bezel" role="application" aria-label="ATHLETICS '84 Arcade Cabinet">
+        <!-- Corner mounting rivets -->
+        <span class="rivet rivet-tl" aria-hidden="true"></span>
+        <span class="rivet rivet-tr" aria-hidden="true"></span>
+        <span class="rivet rivet-bl" aria-hidden="true"></span>
+        <span class="rivet rivet-br" aria-hidden="true"></span>
+
+        <!-- Top Vintage Stadium Scoreboard HUD Bar -->
+        <header class="scoreboard-bar" id="hud-bar" aria-label="Stadium Scoreboard">
+          <div class="sb-left">
+            <div class="event-plaque" id="hud-event-badge">
+              <span class="event-plaque-mode" id="hud-mode-tag">ARCADE</span>
+              <span class="event-plaque-name" id="hud-event-name">STADIUM '84</span>
+            </div>
+            <div class="attempt-group" id="hud-attempts" aria-label="Attempts">
+              <span class="sb-micro-label">ATT</span>
+              <div class="attempt-pips" id="hud-attempt-pips">
+                <span class="pip"></span>
+                <span class="pip"></span>
+                <span class="pip"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-center">
+            <div class="led-well led-well-primary">
+              <span class="sb-micro-label" id="hud-primary-label">TIME / MARK</span>
+              <span class="led-digits led-green" id="hud-primary-value">--</span>
+            </div>
+            <div class="led-well led-well-secondary">
+              <span class="sb-micro-label" id="hud-secondary-label">RECORD</span>
+              <span class="led-digits led-amber" id="hud-secondary-value">--</span>
+            </div>
+            <div class="led-well led-well-wind" id="hud-wind-well">
+              <span class="sb-micro-label">WIND</span>
+              <span class="led-digits led-amber" id="hud-wind-value">+0.0</span>
+            </div>
+          </div>
+
+          <div class="sb-right">
+            <div class="speed-meter-box" aria-label="Sprint Speed">
+              <span class="sb-micro-label">SPD</span>
+              <div class="speed-segments" id="hud-speed-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="speed-seg"></span>
+                <span class="speed-seg"></span>
+                <span class="speed-seg"></span>
+                <span class="speed-seg"></span>
+                <span class="speed-seg"></span>
+                <span class="speed-seg"></span>
+                <span class="speed-seg"></span>
+                <span class="speed-seg"></span>
+              </div>
+            </div>
+            <div class="sb-actions">
+              <button
+                type="button"
+                class="sb-icon-btn"
+                id="btn-mute"
+                aria-label="Toggle Sound"
+                aria-pressed="false"
+                title="Mute / Unmute Audio"
+              >
+                <span class="sb-btn-led" aria-hidden="true"></span>
+                <span id="btn-mute-label">SFX</span>
+              </button>
+              <button
+                type="button"
+                class="sb-icon-btn"
+                id="btn-home"
+                aria-label="Return to Menu"
+                title="Main Menu"
+              >
+                MENU
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main CRT / Pixel Viewport -->
+        <main class="screen-frame" id="screen-frame">
+          <canvas
+            id="game-canvas"
+            width="640"
+            height="360"
+            aria-label="ATHLETICS '84 Stadium Track and Field Playfield"
+          ></canvas>
+          <div class="scanline-overlay" aria-hidden="true"></div>
+
+          <!-- Compact in-game prompt ribbon (shown only during active play) -->
+          <div class="ingame-prompt hidden" id="hud-prompt" aria-live="polite"></div>
+
+          <!-- SCREEN 1: Title / Attract Mode -->
+          <section class="overlay screen-title" id="screen-title" aria-label="Title Screen">
+            <div class="title-marquee">
+              <div class="olympic-ribbon" aria-hidden="true">
+                <span class="rib-c"></span>
+                <span class="rib-g"></span>
+                <span class="rib-k"></span>
+                <span class="rib-e"></span>
+              </div>
+              <p class="marquee-kicker">SUMMER GAMES · LOS ANGELES</p>
+              <h1 class="marquee-title">
+                ATHLETICS <span class="marquee-year">'84</span>
+              </h1>
+              <p class="marquee-sub">TRACK &amp; FIELD CHAMPIONSHIP</p>
+            </div>
+
+            <nav class="title-actions" aria-label="Main Menu">
+              <button type="button" class="arcade-menu-btn btn-gold" id="btn-start-decathlon">
+                DECATHLON MODE
+                <span class="btn-sub">ALL 4 EVENTS</span>
+              </button>
+              <button type="button" class="arcade-menu-btn btn-crimson" id="btn-open-events">
+                QUICK EVENT
+                <span class="btn-sub">PICK 1 EVENT</span>
+              </button>
+              <button type="button" class="arcade-menu-btn btn-cream" id="btn-open-records">
+                RECORDS
+                <span class="btn-sub">PB &amp; TOP 10</span>
+              </button>
+            </nav>
+
+            <div class="keybind-legend" aria-label="Keyboard Controls">
+              <span class="keycap">A</span>
+              <span class="keycap">D</span>
+              <span class="legend-sep">or</span>
+              <span class="keycap">◄</span>
+              <span class="keycap">►</span>
+              <span class="legend-word">Sprint</span>
+              <span class="legend-dot" aria-hidden="true">·</span>
+              <span class="keycap keycap-wide">SPACE</span>
+              <span class="legend-word">Start / Jump / Throw</span>
+            </div>
+          </section>
+
+          <!-- SCREEN 2: Event Selector -->
+          <section class="overlay screen-panel hidden" id="screen-events" aria-label="Select Event">
+            <div class="panel-card panel-events">
+              <div class="panel-header">
+                <h2 class="panel-title">SELECT EVENT</h2>
+                <button type="button" class="panel-back-btn" id="btn-events-back">◄ BACK</button>
+              </div>
+              <div class="event-grid" id="events-grid"></div>
+            </div>
+          </section>
+
+          <!-- SCREEN 3: Event / Attempt Result -->
+          <section class="overlay screen-panel hidden" id="screen-result" aria-label="Event Result">
+            <div class="panel-card panel-result" id="result-card">
+              <div class="result-top-row">
+                <span class="result-event-tag" id="result-event-name">100M DASH</span>
+                <span class="result-attempt-tag" id="result-attempt-tag">OFFICIAL</span>
+              </div>
+
+              <div class="result-banner hidden" id="result-record-banner">NEW WORLD RECORD!</div>
+
+              <div class="result-mark-box">
+                <span class="result-mark-label" id="result-mark-label">OFFICIAL MARK</span>
+                <div class="result-mark-value" id="result-mark-value">9.84s</div>
+                <div class="result-points-row" id="result-points-row">
+                  <span id="result-points-value">+980 PTS</span>
+                  <span class="result-best-compare" id="result-compare-value">WR 9.58s</span>
+                </div>
+              </div>
+
+              <p class="result-details" id="result-details"></p>
+              <div class="result-attempts-strip hidden" id="result-attempts-strip"></div>
+
+              <div class="result-actions" id="result-actions">
+                <button type="button" class="arcade-menu-btn btn-gold hidden" id="btn-result-next-attempt">
+                  NEXT ATTEMPT
+                </button>
+                <button type="button" class="arcade-menu-btn btn-gold hidden" id="btn-result-next-event">
+                  NEXT EVENT
+                </button>
+                <button type="button" class="arcade-menu-btn btn-crimson hidden" id="btn-result-retry">
+                  RETRY
+                </button>
+                <button type="button" class="arcade-menu-btn btn-cream hidden" id="btn-result-events">
+                  EVENTS
+                </button>
+                <button type="button" class="arcade-menu-btn btn-slate" id="btn-result-menu">
+                  MENU
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 4: Decathlon Podium -->
+          <section class="overlay screen-panel hidden" id="screen-podium" aria-label="Decathlon Podium">
+            <div class="panel-card panel-podium">
+              <div class="podium-header">
+                <div class="medal-badge" id="podium-medal-badge">
+                  <span class="medal-disc" id="podium-medal-disc" aria-hidden="true"></span>
+                  <div>
+                    <span class="podium-kicker">DECATHLON COMPLETE</span>
+                    <h2 class="podium-medal-title" id="podium-medal-title">GOLD MEDAL</h2>
+                  </div>
+                </div>
+                <div class="podium-total-box">
+                  <span class="sb-micro-label">TOTAL SCORE</span>
+                  <span class="podium-total-score" id="podium-total-score">3420</span>
+                </div>
+              </div>
+
+              <table class="retro-table podium-table" aria-label="Decathlon Event Breakdown">
+                <thead>
+                  <tr>
+                    <th scope="col">EVENT</th>
+                    <th scope="col">MARK</th>
+                    <th scope="col">PTS</th>
+                  </tr>
+                </thead>
+                <tbody id="podium-tbody"></tbody>
+              </table>
+
+              <form class="initials-form" id="podium-save-form" autocomplete="off">
+                <label for="input-initials" class="initials-label">INITIALS</label>
+                <input
+                  type="text"
+                  id="input-initials"
+                  class="initials-input"
+                  maxlength="3"
+                  value="AAA"
+                  aria-label="3-letter arcade initials"
+                  spellcheck="false"
+                />
+                <button type="submit" class="arcade-menu-btn btn-gold btn-compact" id="btn-save-score">
+                  SAVE SCORE
+                </button>
+              </form>
+              <p class="save-status hidden" id="podium-save-status" aria-live="polite"></p>
+
+              <div class="podium-actions">
+                <button type="button" class="arcade-menu-btn btn-crimson btn-compact" id="btn-podium-play-again">
+                  PLAY AGAIN
+                </button>
+                <button type="button" class="arcade-menu-btn btn-cream btn-compact" id="btn-podium-records">
+                  RECORDS
+                </button>
+                <button type="button" class="arcade-menu-btn btn-slate btn-compact" id="btn-podium-menu">
+                  MENU
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 5: Records & Leaderboard -->
+          <section class="overlay screen-panel hidden" id="screen-records" aria-label="Records and Leaderboard">
+            <div class="panel-card panel-records">
+              <div class="panel-header">
+                <h2 class="panel-title">STADIUM RECORDS</h2>
+                <button type="button" class="panel-back-btn" id="btn-records-back">◄ BACK</button>
+              </div>
+
+              <div class="records-columns">
+                <div class="records-col">
+                  <h3 class="records-subtitle">EVENT BESTS</h3>
+                  <table class="retro-table" aria-label="Event Personal Bests">
+                    <thead>
+                      <tr>
+                        <th scope="col">EVENT</th>
+                        <th scope="col">PB</th>
+                        <th scope="col">WR</th>
+                      </tr>
+                    </thead>
+                    <tbody id="records-pb-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div class="records-col">
+                  <h3 class="records-subtitle">DECATHLON TOP 10</h3>
+                  <table class="retro-table" aria-label="Decathlon Leaderboard">
+                    <thead>
+                      <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">NAME</th>
+                        <th scope="col">PTS</th>
+                        <th scope="col">MEDAL</th>
+                      </tr>
+                    </thead>
+                    <tbody id="records-lb-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="records-footer">
+                <span class="records-note">Saved locally in this browser</span>
+                <button type="button" class="danger-link-btn" id="btn-clear-records">
+                  CLEAR RECORDS
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Tactile Arcade Control Deck -->
+        <footer class="control-deck" aria-label="Arcade Touch Controls">
+          <div class="deck-group deck-sprint">
+            <button
+              type="button"
+              class="arcade-btn arcade-btn-red"
+              id="btn-ctrl-left"
+              aria-label="Left Sprint Button"
+            >
+              <span class="arcade-btn-cap">
+                <span class="arcade-btn-icon">◄</span>
+                <span class="arcade-btn-text">LEFT</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="arcade-btn arcade-btn-red"
+              id="btn-ctrl-right"
+              aria-label="Right Sprint Button"
+            >
+              <span class="arcade-btn-cap">
+                <span class="arcade-btn-text">RIGHT</span>
+                <span class="arcade-btn-icon">►</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="deck-plate" aria-hidden="true">
+            <span class="deck-plate-title">ATHLETICS '84</span>
+            <span class="deck-plate-sub">RUN · JUMP · THROW</span>
+          </div>
+
+          <div class="deck-group deck-action">
+            <button
+              type="button"
+              class="arcade-btn arcade-btn-gold"
+              id="btn-ctrl-action"
+              aria-label="Action Jump or Throw Button"
+            >
+              <span class="arcade-btn-cap">
+                <span class="arcade-btn-text" id="btn-ctrl-action-label">ACTION / JUMP</span>
+              </span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
