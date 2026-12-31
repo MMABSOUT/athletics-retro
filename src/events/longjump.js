@@ -439,7 +439,7 @@ export function createLongJump(deps = {}) {
       if (tap.tapped) {
         audio?.unlock?.();
         phase = 'active';
-        speedMps = tap.alternate ? ALT_BOOST_MPS * 1.55 : SAME_BOOST_MPS * 1.5;
+        speedMps = (tap.alternate ? ALT_BOOST_MPS * 1.55 : SAME_BOOST_MPS * 1.5) * (input?.sprintMultiplier || 1);
         audio?.playStep?.(0.95);
         const rx = START_X + posM * METER_PX;
         createParticleBurst(particles, rx - 4, GROUND_Y, 6, PALETTE.trackLight, 50, 28);
@@ -456,7 +456,7 @@ export function createLongJump(deps = {}) {
 
       if (tap.tapped && !chargingAngle) {
         const speedFactor = 1 - (speedMps / (MAX_SPEED_MPS + 1.5)) * 0.42;
-        const boost = (tap.alternate ? ALT_BOOST_MPS : SAME_BOOST_MPS) * speedFactor;
+        const boost = (tap.alternate ? ALT_BOOST_MPS : SAME_BOOST_MPS) * speedFactor * (input?.sprintMultiplier || 1);
         speedMps = Math.min(MAX_SPEED_MPS, speedMps + boost);
       } else {
         // Gentle drag so coasting slows gradually, less drag while holding angle charge
@@ -805,7 +805,7 @@ export function createLongJump(deps = {}) {
       skin: '#d49a6a',
       hair: '#2b1d14',
       headband: PALETTE.gold || '#ffd166',
-      scale: 2,
+      scale: 2.5,
       facing,
       angle: runnerAngle,
       carryJavelin: false,
