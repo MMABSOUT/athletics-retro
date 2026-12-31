@@ -487,7 +487,7 @@ export function createJavelin(deps = {}) {
       if (tap.tapped) {
         audio?.unlock?.();
         phase = 'active';
-        speedMps = tap.alternate ? ALT_BOOST_MPS * 1.5 : SAME_BOOST_MPS * 1.4;
+        speedMps = (tap.alternate ? ALT_BOOST_MPS * 1.5 : SAME_BOOST_MPS * 1.4) * (input?.sprintMultiplier || 1);
         audio?.playStep?.(0.95);
       } else if (input?.consumeActionPressed?.()) {
         audio?.unlock?.();
@@ -502,7 +502,7 @@ export function createJavelin(deps = {}) {
 
       if (tap.tapped && !chargingAngle) {
         const speedFactor = 1 - (speedMps / (MAX_SPEED_MPS + 1.5)) * 0.42;
-        const boost = (tap.alternate ? ALT_BOOST_MPS : SAME_BOOST_MPS) * speedFactor;
+        const boost = (tap.alternate ? ALT_BOOST_MPS : SAME_BOOST_MPS) * speedFactor * (input?.sprintMultiplier || 1);
         speedMps = Math.min(MAX_SPEED_MPS, speedMps + boost);
       } else {
         const drag = chargingAngle ? RUNWAY_DRAG * 0.4 : RUNWAY_DRAG;
@@ -786,7 +786,7 @@ export function createJavelin(deps = {}) {
         skin: '#d49a6a',
         hair: '#2b1d14',
         headband: PALETTE.gold || '#ffd166',
-        scale: 2,
+        scale: 2.5,
         facing: 1,
         angle: chargingAngle ? -0.1 : 0,
         carryJavelin: carry,

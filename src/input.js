@@ -239,5 +239,8 @@ export function createInput() {
     get tapsPerSec() {
       return tapsPerSec;
     },
+    get sprintMultiplier() {
+      return 1 + Math.min(1, Math.max(0, tapsPerSec - 2) * 0.12);
+    },
   };
 }

@@ -441,7 +441,7 @@ function renderAttractMode(dt) {
       skin: r.skin,
       hair: r.hair,
       headband: r.headband,
-      scale: 2,
+      scale: 2.5,
       facing: 1,
     });
   });
@@ -557,6 +557,9 @@ function init() {
   if (els.btnCtrlLeft) input.bindTouchButton(els.btnCtrlLeft, 'left');
   if (els.btnCtrlRight) input.bindTouchButton(els.btnCtrlRight, 'right');
   if (els.btnCtrlAction) input.bindTouchButton(els.btnCtrlAction, 'action');
+  els.btnCtrlAction?.addEventListener('pointerdown', () => {
+    if (activeScreen === 'result') advanceFromResult();
+  });
 
   wireButtonVisualSync();
 

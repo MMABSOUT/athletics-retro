@@ -117,16 +117,16 @@ export function drawGrandstand(ctx, camX = 0, time = 0, excitement = 0.2, yBotto
   rect(ctx, 0, roofY + 9, CANVAS_W, 3, '#1f252d');
 
   // Retro roof color bunting flags
-  const flagSpacing = 20;
+  const flagSpacing = 26;
   const flagOff = posMod(camX * 0.35, flagSpacing);
   const buntingColors = ['#e63946', '#ffd166', '#2a9d8f', '#f4a261', '#f7f3e3'];
   let fIdx = Math.floor((camX * 0.35) / flagSpacing);
   for (let x = -flagOff; x < CANVAS_W + flagSpacing; x += flagSpacing) {
     const col = buntingColors[posMod(fIdx, buntingColors.length)];
     const wave = Math.round(Math.sin(time * 4 + fIdx * 0.9) * 1.2);
-    rect(ctx, x, roofY + 11, 14, 4, col);
-    rect(ctx, x + 2, roofY + 15 + wave, 10, 3, col);
-    rect(ctx, x + 5, roofY + 18 + wave, 4, 2, col);
+    rect(ctx, x, roofY + 11, 18, 5, col);
+    rect(ctx, x + 3, roofY + 16 + wave, 12, 4, col);
+    rect(ctx, x + 7, roofY + 20 + wave, 5, 3, col);
     fIdx++;
   }
 
@@ -603,10 +603,11 @@ export function drawHurdle(ctx, x, y, knocked = false, knockAngle = 0) {
   // Ground shadow
   if (!knocked) {
     ctx.fillStyle = 'rgba(0,0,0,0.28)';
-    ctx.fillRect(-10, -2, 20, 4);
+    ctx.fillRect(-12, -2, 24, 4);
   }
 
   // Steel base foot (L-frame)
+  ctx.scale(1.25, 1.25);
   rect(ctx, -10, -3, 18, 3, '#c8d0d8');
   rect(ctx, -10, -3, 4, 3, '#52606d');
 
@@ -628,24 +629,28 @@ export function drawFlag(ctx, x, y, color = '#ffd166', label = '', time = 0) {
   prep(ctx);
   const px = i(x);
   const py = i(y);
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.scale(1.4, 1.4);
   // Shadow
   ctx.fillStyle = 'rgba(0,0,0,0.26)';
-  ctx.fillRect(px - 4, py - 1, 10, 3);
+  ctx.fillRect(-4, -1, 10, 3);
   // Pole
-  rect(ctx, px - 1, py - 28, 2, 28, PALETTE.cream);
-  rect(ctx, px - 2, py - 30, 4, 3, PALETTE.gold);
+  rect(ctx, -1, -28, 2, 28, PALETTE.cream);
+  rect(ctx, -2, -30, 4, 3, PALETTE.gold);
 
   // Fluttering pennant
   const w1 = Math.round(Math.sin(time * 7) * 1.2);
   const w2 = Math.round(Math.sin(time * 7 - 1.2) * 1.8);
-  rect(ctx, px + 1, py - 28, 6, 10, color);
-  rect(ctx, px + 7, py - 27 + w1, 6, 8, color);
-  rect(ctx, px + 13, py - 26 + w2, 4, 5, color);
+  rect(ctx, 1, -28, 6, 10, color);
+  rect(ctx, 7, -27 + w1, 6, 8, color);
+  rect(ctx, 13, -26 + w2, 4, 5, color);
 
   if (label) {
-    rect(ctx, px - 16, py - 43, 32, 11, PALETTE.scoreboard);
-    drawPixelText(ctx, label, px, py - 41, color, 7, 'center', false);
+    rect(ctx, -16, -43, 32, 11, PALETTE.scoreboard);
+    drawPixelText(ctx, label, 0, -41, color, 7, 'center', false);
   }
+  ctx.restore();
 }
 
 export function createParticleBurst(list, x, y, count, color, speed = 80, upBias = 60) {

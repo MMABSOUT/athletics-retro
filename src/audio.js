@@ -161,11 +161,14 @@ class RetroAudio {
   }
 
   playCrowdCheer() {
-    // Swelling filtered stadium noise + warm brassy chord stab
-    this._noise(0.75, 'bandpass', 850, 1450, 0.13, 0, 0.65);
-    this._noise(0.65, 'bandpass', 1650, 1100, 0.09, 0.12, 0.9);
-    this._tone('square', 523.25, 523.25, 0.14, 0.05, 0.02);
-    this._tone('square', 659.25, 659.25, 0.16, 0.05, 0.08);
+    // Layered crowd swell, bright whistles, and a short victory fanfare.
+    this._noise(1.35, 'bandpass', 650, 1750, 0.2, 0, 0.55);
+    this._noise(1.15, 'bandpass', 1900, 1250, 0.14, 0.12, 0.8);
+    this._tone('triangle', 880, 1320, 0.72, 0.045, 0.08);
+    this._tone('square', 523.25, 523.25, 0.2, 0.055, 0.06);
+    this._tone('square', 659.25, 659.25, 0.2, 0.055, 0.16);
+    this._tone('square', 783.99, 783.99, 0.28, 0.06, 0.27);
+    this._tone('triangle', 1046.5, 1046.5, 0.42, 0.05, 0.4);
   }
 
   playRecord() {

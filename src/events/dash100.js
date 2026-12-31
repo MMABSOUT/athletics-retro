@@ -427,7 +427,7 @@ export function createDash100(deps = {}) {
         sameSideStreak = 0;
         // Snappy Track & Field '84 impulse curve tuned for ~9.4-10.8s fast alternating
         const headroom = Math.max(0.16, 1 - 0.56 * (p.v / maxV));
-        p.v += 1.24 * headroom;
+        p.v += 1.24 * headroom * (input?.sprintMultiplier || 1);
         p.driveEnergy = clamp(p.driveEnergy + 0.34, 0, 1);
 
         // Foot strike dust puff
@@ -443,7 +443,7 @@ export function createDash100(deps = {}) {
       } else {
         sameSideStreak += 1;
         const headroom = Math.max(0.12, 1 - 0.62 * (p.v / maxV));
-        p.v += 0.64 * headroom;
+        p.v += 0.64 * headroom * (input?.sprintMultiplier || 1);
         p.driveEnergy = clamp(p.driveEnergy + 0.08, 0, 1);
         if (sameSideStreak === 3) {
           addCallout('ALTERNATE!', meterToWorldX(p.m), laneFootY(p.lane) - 48, '#ffb703', 0.75, 9);
@@ -971,7 +971,7 @@ export function createDash100(deps = {}) {
         skin: r.skin,
         hair: r.hair,
         headband: r.headband,
-        scale: 2,
+        scale: 2.5,
         facing: 1,
       });
 

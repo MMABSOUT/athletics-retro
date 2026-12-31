@@ -527,14 +527,14 @@ export function createHurdles110(deps = {}) {
         if (tap.alternate) {
           sameSideStreak = 0;
           const headroom = Math.max(0.18, 1 - 0.52 * (p.v / maxV));
-          p.v += 1.48 * headroom * airScale;
+          p.v += 1.48 * headroom * airScale * (input?.sprintMultiplier || 1);
           if (!p.airborne) {
             createParticleBurst(particles, meterToWorldX(p.m) - 8, laneFootY(p.lane), 3, '#e9c46a', 44, 24);
           }
         } else {
           sameSideStreak += 1;
           const headroom = Math.max(0.12, 1 - 0.68 * (p.v / maxV));
-          p.v += 0.42 * headroom * airScale;
+          p.v += 0.42 * headroom * airScale * (input?.sprintMultiplier || 1);
           if (sameSideStreak === 3 && !p.airborne) {
             addCallout('ALTERNATE!', meterToWorldX(p.m), laneFootY(p.lane) - 48, '#ffb703', 0.75, 9);
           }
@@ -1103,7 +1103,7 @@ export function createHurdles110(deps = {}) {
             skin: runner.skin,
             hair: runner.hair,
             headband: runner.headband,
-            scale: 2,
+            scale: 2.5,
             facing: 1,
           });
 
